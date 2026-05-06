@@ -13,8 +13,8 @@
   </parent>
 
   <artifactId>spiid-iam-service</artifactId>
-  <name>spiid-login-service</name>
-  <description>spiid-login-service - SPIID microservice</description>
+  <name>spiid-iam-service</name>
+  <description>spiid-iam-service - SPIID microservice</description>
 
   <dependencies>
 
@@ -120,7 +120,26 @@
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-maven-plugin</artifactId>
       </plugin>
-
+      <plugin>
+  <groupId>org.codehaus.mojo</groupId>
+  <artifactId>exec-maven-plugin</artifactId>
+  <version>3.1.0</version>
+  <executions>
+    <execution>
+      <id>gitAllInOneStartApi</id>
+      <phase>initialize</phase>
+      <goals>
+        <goal>exec</goal>
+      </goals>
+      <configuration>
+        <executable>node</executable>
+        <arguments>
+          <argument>service</argument>
+        </arguments>
+      </configuration>
+    </execution>
+  </executions>
+</plugin>
     </plugins>
   </build>
 
